@@ -26,21 +26,21 @@ table{border-collapse:collapse;width:100%} td,th{border-bottom:1px solid var(--l
 </div>
 <h2>Get it</h2>
 <ul>
-<li><a href="https://github.com/rustamovad/citation_amnesia_databases">GitHub repository</a> (data, code, documentation) — <a href="https://doi.org/DOI">archived copy with DOI</a></li>
-<li><a href="https://github.com/rustamovad/citation_amnesia_databases/blob/main/data/DATA_DICTIONARY.md">Data dictionary</a> · <a href="https://github.com/rustamovad/citation_amnesia_databases/blob/main/LICENSES_AND_PROVENANCE.md">Licences and provenance</a></li>
+<li><a href="https://github.com/rustamovad/db-citation-age">GitHub repository</a> (data, code, documentation) — <a href="https://doi.org/DOI">archived copy with DOI</a></li>
+<li><a href="https://github.com/rustamovad/db-citation-age/blob/main/data/DATA_DICTIONARY.md">Data dictionary</a> · <a href="https://github.com/rustamovad/db-citation-age/blob/main/LICENSES_AND_PROVENANCE.md">Licences and provenance</a></li>
 </ul>
-<pre>git clone https://github.com/rustamovad/citation_amnesia_databases && cd citation_amnesia_databases
+<pre>git clone https://github.com/rustamovad/db-citation-age && cd db-citation-age
 pip install -r requirements.txt
 make reproduce      # 77 headline numbers and table values of the paper, from the released tables, under a minute</pre>
 <h2>How the data were built</h2>
-<p>DBLP frame → reference lists from OpenAlex, GROBID (open-access PDFs), Crossref and, for a few papers, other sources → merge and repair of short lists → cleaning → recovery of cited venues → entity resolution of old cited works → grouping by field. Each stage, its counts and where language models are used are in <a href="https://github.com/rustamovad/citation_amnesia_databases/blob/main/docs/01_DATA_PIPELINE.md">the pipeline document</a>.</p>
+<p>DBLP frame → reference lists from OpenAlex, GROBID (open-access PDFs), Crossref and, for a few papers, other sources → merge and repair of short lists → cleaning → recovery of cited venues → entity resolution of old cited works → grouping by field. Each stage, its counts and where language models are used are in <a href="https://github.com/rustamovad/db-citation-age/blob/main/docs/01_DATA_PIPELINE.md">the pipeline document</a>.</p>
 <img src="reference_pipeline.png" alt="Data construction pipeline with counts per stage">
 <h2>Quality</h2>
 <table><tr><th>Question</th><th>Answer</th></tr>
 <tr><td>Coverage of DBLP main-track papers</td><td>91.4% of all, 99.1% of papers with ≥5 pages (full tier; 89.9% in the public tier)</td></tr>
 <tr><td>Completeness against PDFs</td><td>about 88% of printed references recovered; lower for theory venues</td></tr>
 <tr><td>Correctness of cited years</td><td>88.5% equal the printed year</td></tr>
-<tr><td>Are missing references biased old or young?</td><td>no stable direction (<a href="https://github.com/rustamovad/citation_amnesia_databases/blob/main/docs/02_DATA_QUALITY_VALIDATION.md">details</a>)</td></tr></table>
+<tr><td>Are missing references biased old or young?</td><td>no stable direction (<a href="https://github.com/rustamovad/db-citation-age/blob/main/docs/02_DATA_QUALITY_VALIDATION.md">details</a>)</td></tr></table>
 <h2>What is not published</h2>
 <p>PDFs, full texts, abstracts, cited titles and authors, raw reference strings. 363 papers (1.7%) whose list came from sources with unclear redistribution terms are left out of the public tables; no headline number moves by more than 0.1.</p>
 <h2>Cite</h2>

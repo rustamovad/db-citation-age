@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this dataset, please cite it as below (DRAFT; authors and DOI to be filled in)."
-repository-code: "https://github.com/rustamovad/citation_amnesia_databases"
+repository-code: "https://github.com/rustamovad/db-citation-age"
 title: "Citation-age dataset of nine database venues, 1990-2025"
 type: dataset
 authors:

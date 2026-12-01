@@ -19,7 +19,7 @@ For every paper the dataset gives the references that could be recovered with th
 
 ## Quick start (no network, under a minute)
 ```bash
-git clone https://github.com/rustamovad/citation_amnesia_databases && cd citation_amnesia_databases
+git clone https://github.com/rustamovad/db-citation-age && cd db-citation-age
 pip install -r requirements.txt
 make reproduce        # recomputes 77 headline numbers and table values of the paper from data/ and prints them next to the paper's values
 make tables           # writes the paper's tables to tables/
