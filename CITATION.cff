@@ -1,10 +1,13 @@
 cff-version: 1.2.0
 message: "If you use this dataset, please cite it as below (DRAFT; authors and DOI to be filled in)."
+repository-code: "https://github.com/rustamovad/citation_amnesia_databases"
 title: "Citation-age dataset of nine database venues, 1990-2025"
 type: dataset
 authors:
-  - family-names: "TODO"
-    given-names: "TODO"
+  - family-names: "Rustamova"
+    given-names: "Sanobar"
+  - family-names: "Dragut"
+    given-names: "Eduard C."
 version: "0.1-draft"
 date-released: "2026-12-01"
 license: CC-BY-4.0

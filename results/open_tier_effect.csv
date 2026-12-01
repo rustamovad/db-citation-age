@@ -41,3 +41,38 @@ ACL benchmark reference rows,1409444.0,1409444.0,0.0
 ACL mean age 1990 (paper-level mean),5.43,5.43,0.0
 ACL mean age 2021 (paper-level mean),6.14,6.14,0.0
 "ACL old share 2021 (pooled, %)",17.3,17.3,0.0
+Fig 2 peak age of the database distribution (years),2.0,2.0,0.0
+Fig 2 peak age of the ACL distribution (years),1.0,1.0,0.0
+"Fig 6 pooled share >= 20 years, theory venues 1990-99 (%)",4.7,4.7,0.0
+"Fig 6 pooled share >= 20 years, systems venues excl. CIDR 1990-99 (%)",2.7,2.7,0.0
+"Fig 6 pooled share >= 20 years, journals 1990-99 (%)",3.6,3.6,0.0
+"Fig 6 pooled share >= 20 years, theory venues 2020-25 (%)",23.9,23.9,0.0
+"Fig 6 pooled share >= 20 years, systems venues excl. CIDR 2020-25 (%)",10.2,10.2,0.0
+"Fig 6 pooled share >= 20 years, journals 2020-25 (%)",13.9,13.8,-0.09999999999999964
+R_j TODS window centered on 2005,0.98,0.97,-0.010000000000000009
+R_j TODS window centered on 2015,1.18,1.18,0.0
+R_j TODS window centered on 2025,0.78,0.79,0.010000000000000009
+R_j VLDB Journal window centered on 2005,0.68,0.67,-0.010000000000000009
+R_j VLDB Journal window centered on 2010,0.68,0.68,0.0
+R_j VLDB Journal window centered on 2015,0.62,0.62,0.0
+R_j VLDB Journal window centered on 2020,0.42,0.42,0.0
+R_j VLDB Journal window centered on 2025,0.4,0.4,0.0
+"old references per paper, SIGMOD, 2025 endpoint",19.1,19.1,0.0
+"mean age, SIGMOD, 2025 endpoint",9.4,9.4,0.0
+"old references per paper, PODS, 2025 endpoint",17.1,17.1,0.0
+"mean age, PODS, 2025 endpoint",14.3,14.3,0.0
+SIGMOD 2022-25 mean list length,56.9,56.9,0.0
+"SIGMOD 2022-25 mean list length, OpenAlex lists only",48.0,48.0,0.0
+top 1% of older works: share of pairs (%),22.0,22.0,0.0
+top 10% of older works: share of pairs (%),56.0,56.0,0.0
+older works cited once (%),65.0,65.0,0.0
+Table 5 systems conferences (pairs),46233.0,45686.0,-547.0
+Table 5 theory conferences (pairs),6211.0,6166.0,-45.0
+Table 5 database journals (pairs),8261.0,8181.0,-80.0
+Table 5 geospatial data management (pairs),496.0,494.0,-2.0
+Table 6 Theory citing 2020-25: theory conf (%),10.0,10.0,0.0
+Table 6 Systems citing 2020-25: systems conf (%),24.1,24.0,-0.10000000000000142
+Table 6 Systems citing 2020-25: neighboring (%),15.7,15.7,0.0
+Table 6 Systems citing 1990-99: neighboring (%),3.5,3.5,0.0
+Table 6 Theory citing 1990-99: theory cs (%),41.3,41.3,0.0
+Table 6 Systems citing 2020-25: theory cs (%),11.6,11.6,0.0

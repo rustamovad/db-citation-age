@@ -54,5 +54,38 @@ for k, v in [("In database", 36.5), ("Neighbouring fields", 12.1), ("Theory CS, 
 Y = pd.read_csv(os.path.join(D, "benchmark_acl_yearly.csv")).set_index("citing_year")
 check("ACL benchmark papers", Y.papers.sum(), 61228, 0); check("ACL benchmark reference rows", Y.refs.sum(), 1409444, 0)
 check("ACL mean age 1990 (paper-level mean)", Y.mean_maoc[1990], 5.43, 2); check("ACL mean age 2021 (paper-level mean)", Y.mean_maoc[2021], 6.14, 2); check("ACL old share 2021 (pooled, %)", 100 * Y.old_share_pooled[2021], 17.3, 1)
+# Figure 2 (Section 5.1): the citation-age distributions peak at two years (databases) and one year (NLP)
+_acl = pd.read_csv(os.path.join(D, "benchmark_acl_age_counts.csv.gz")).groupby("age").n_refs.sum()
+check("Fig 2 peak age of the database distribution (years)", R.age.value_counts().idxmax(), 2, 0); check("Fig 2 peak age of the ACL distribution (years)", _acl.idxmax(), 1, 0)
+# Sections 6-7 and Figure 6: venues, journal ratio R_j, destinations (Tables 5-6), concentration of older works
+SYS = ["SIGMOD", "VLDB", "ICDE", "EDBT", "CIDR"]
+RV = R.merge(P[["dblp_key", "venue", "year", "period"]], left_on="citing_dblp_key", right_on="dblp_key")
+for per, th, sy, jn in [("1990-99", 4.7, 2.7, 3.6), ("2020-25", 23.9, 10.2, 13.9)]:       # Figure 6 labels: pooled share of references that are >= 20 years old
+    x = RV[RV.period == per]
+    check(f"Fig 6 pooled share >= 20 years, theory venues {per} (%)", 100 * (x[x.venue.isin(["PODS", "ICDT"])].age >= 20).mean(), th, 1)
+    check(f"Fig 6 pooled share >= 20 years, systems venues excl. CIDR {per} (%)", 100 * (x[x.venue.isin(SYS[:4])].age >= 20).mean(), sy, 1)
+    check(f"Fig 6 pooled share >= 20 years, journals {per} (%)", 100 * (x[x.venue.isin(["TODS", "VLDB Journal"])].age >= 20).mean(), jn, 1)
+def rj(j, end):                                      # centred five-year window (truncated at 2025), mean of paper-level mean ages
+    d = P[P.year.between(end - 2, end + 2)]; th = d[d.venue.isin(["PODS", "ICDT"])].mean_age_of_citation.mean(); sy = d[d.venue.isin(SYS)].mean_age_of_citation.mean()
+    return (d[d.venue == j].mean_age_of_citation.mean() - sy) / (th - sy)
+for j, end, v in [("TODS", 2005, 0.98), ("TODS", 2015, 1.18), ("TODS", 2025, 0.78), ("VLDB Journal", 2005, 0.68), ("VLDB Journal", 2010, 0.68), ("VLDB Journal", 2015, 0.62), ("VLDB Journal", 2020, 0.42), ("VLDB Journal", 2025, 0.40)]: check(f"R_j {j} window centered on {end}", rj(j, end), v, 2)
+for v, nref, nold, mage in [("SIGMOD", None, 19.1, 9.4), ("PODS", None, 17.1, 14.3)]:       # Section 6.4: 2025 endpoint of the centred 3-year average = 2024-2025
+    d = P[(P.venue == v) & P.year.between(2024, 2025)]; r_ = RV[(RV.venue == v) & RV.year.between(2024, 2025)]
+    check(f"old references per paper, {v}, 2025 endpoint", r_.is_old.sum() / len(d), nold, 1); check(f"mean age, {v}, 2025 endpoint", d.mean_age_of_citation.mean(), mage, 1)
+s_ = P[(P.venue == "SIGMOD") & P.year.between(2022, 2025)]
+check("SIGMOD 2022-25 mean list length", s_.n_refs_kept.mean(), 56.9, 1); check("SIGMOD 2022-25 mean list length, OpenAlex lists only", s_[s_.reference_source == "oa"].n_refs_kept.mean(), 48.0, 1)
+cw = O.groupby("cited_work_id").size().sort_values(ascending=False); nw = len(cw)           # Section 7.3
+check("top 1% of older works: share of pairs (%)", 100 * cw.head(int(round(nw * 0.01))).sum() / cw.sum(), 22, 0); check("top 10% of older works: share of pairs (%)", 100 * cw.head(int(round(nw * 0.10))).sum() / cw.sum(), 56, 0)
+check("older works cited once (%)", 100 * (cw == 1).mean(), 65, 0)
+vc = O.venue9.value_counts()                                                                    # Table 5
+check("Table 5 systems conferences (pairs)", sum(vc.get(v, 0) for v in SYS), 46233, 0); check("Table 5 theory conferences (pairs)", sum(vc.get(v, 0) for v in ["PODS", "ICDT"]), 6211, 0); check("Table 5 database journals (pairs)", sum(vc.get(v, 0) for v in ["TODS", "VLDB Journal"]), 8261, 0)
+check("Table 5 geospatial data management (pairs)", int((O.venue_subfield == "Spatial / GIS").sum()), 496, 0)
+def dest(r):                                                                                    # Table 6 categories
+    g, v = r.group_final, r.venue9
+    if g == "In database": return "theory conf" if v in ("PODS", "ICDT") else "systems conf" if v in SYS else "db journals" if v in ("TODS", "VLDB Journal") else "other db"
+    return {"Neighbouring fields": "neighboring", "Other outside": "other", "Placed by topic only": "topic", "Unclear": "unresolved", "Unknown venue": "unresolved"}.get(g, "theory cs")
+O["dest"] = [dest(r) for r in O[["group_final", "venue9"]].itertuples(index=False)]
+for grp, per, cat, v in [("Theory", "2020-25", "theory conf", 10.0), ("Systems", "2020-25", "systems conf", 24.1), ("Systems", "2020-25", "neighboring", 15.7), ("Systems", "1990-99", "neighboring", 3.5), ("Theory", "1990-99", "theory cs", 41.3), ("Systems", "2020-25", "theory cs", 11.6)]:
+    x = O[(O.citing_community_label == grp) & (O.period == per)]; check(f"Table 6 {grp} citing {per}: {cat} (%)", 100 * (x.dest == cat).mean(), v, 1)
 bad = [r for r in res if not r[3]]
 print(f"\n{len(res) - len(bad)} of {len(res)} checks pass"); sys.exit(1 if bad else 0)

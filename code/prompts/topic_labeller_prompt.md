@@ -1,4 +1,4 @@
-# Topic labeller prompt (v2: theory-versus-systems tie-break added; v1 kept as topic_labeller_prompt_v1.md) — for a local Qwen model (temperature 0, JSON output)
+# Topic labeller prompt (v2: theory-versus-systems tie-break added; v1 kept as topic_labeller_prompt_v1.md) — run with a local open-weight model (Gemma through llama.cpp; the draft name "Qwen" in earlier files is obsolete) (temperature 0, JSON output)
 
 ## System
 You label the research topic of one scientific work from its title and, if given, its abstract.
