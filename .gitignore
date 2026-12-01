@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+.oakey
+.s2key
+*.pdf.tmp
+scratch/
+data/raw/
+private_intermediates/
+.DS_Store

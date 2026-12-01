@@ -1,0 +1,6 @@
+source,label,papers_final,refs_final,papers_replacing_shorter_OA_list,papers_without_OA_list,median_refs_per_paper,share_papers_pct,share_refs_pct
+oa,OpenAlex (by DOI),14653,424774,0,14653,26.0,67.3,61.9
+s2t,Semantic Scholar (title match),157,5068,0,157,28.0,0.7,0.7
+grobid,GROBID on open-access PDFs,4203,148332,1763,2440,29.0,19.3,21.6
+crossref,Crossref (publisher-deposited lists),2562,105079,2558,4,39.0,11.8,15.3
+agent3,Agent-collected lists,206,2819,0,206,9.5,0.9,0.4

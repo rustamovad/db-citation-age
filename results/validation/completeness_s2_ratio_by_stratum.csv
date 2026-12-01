@@ -1,0 +1,20 @@
+,papers,ratio_median,share_lt06,share_lt08,by
+agent3,28,0.6,0.464,0.786,source
+crossref,2334,1.0,0.015,0.068,source
+grobid,2009,1.018,0.006,0.039,source
+oa,13089,0.961,0.032,0.14,source
+s2t,64,1.0,0.0,0.0,source
+1990-99,1747,0.96,0.057,0.221,period
+2000-09,3551,1.0,0.027,0.125,period
+2010-19,5996,0.97,0.033,0.123,period
+2020-25,6230,0.982,0.016,0.085,period
+systems,14329,1.0,0.027,0.109,community
+theory+journals,3195,0.947,0.03,0.169,community
+EDBT,1586,1.0,0.04,0.132,venue
+ICDE,4866,1.0,0.029,0.084,venue
+ICDT,472,1.0,0.025,0.14,venue
+PODS,1083,0.923,0.056,0.228,venue
+SIGMOD,3837,0.963,0.025,0.131,venue
+TODS,678,0.934,0.013,0.143,venue
+VLDB,4040,0.978,0.023,0.107,venue
+VLDB Journal,962,0.958,0.014,0.134,venue

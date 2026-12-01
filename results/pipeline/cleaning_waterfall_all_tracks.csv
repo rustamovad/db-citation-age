@@ -1,0 +1,12 @@
+step,value
+"DBLP records (nine venues, 1990-2025 and all tracks)",27500.0
+"  duplicate records removed (DOI, title+year)",-58.0
+reference rows of chosen sources (raw),817899.0
+  exact duplicates inside a paper (rule 6),
+  same title + year twice in one paper (rule 10),-11323.0
+reference rows after de-duplication,806576.0
+  without cited year (%),4.36
+  negative age (%),1.5
+  age > 100 years,-3671.0
+papers with fewer than 5 dated references dropped,-1257.0
+"papers kept, all tracks",24902.0

@@ -1,0 +1,43 @@
+,full_tier,open_only_tier,difference
+papers in dataset,21781.0,21418.0,-363.0
+reference rows,686072.0,678185.0,-7887.0
+DBLP main-track papers,23832.0,23832.0,0.0
+coverage of DBLP main-track papers (%),91.4,89.9,-1.5
+old reference rows,196869.0,194888.0,-1981.0
+distinct old cited works,64167.0,63551.0,-616.0
+old paper-work pairs,195961.0,193982.0,-1979.0
+mean age 1990 (paper-level mean),5.4,5.4,0.0
+"old share 1990 (pooled, %)",15.8,15.8,0.0
+mean age 2019 (paper-level mean),9.17,9.18,0.009999999999999787
+"old share 2019 (pooled, %)",34.6,34.7,0.10000000000000142
+mean age 2021 (paper-level mean),8.82,8.82,0.0
+"old share 2021 (pooled, %)",31.4,31.3,-0.09999999999999787
+mean age 2025 (paper-level mean),8.94,8.96,0.02000000000000135
+"old share 2025 (pooled, %)",29.5,29.6,0.10000000000000142
+theory minus systems gap 1990-99 (CIDR counted as systems),0.8,0.8,0.0
+theory minus systems gap 2000-09 (CIDR counted as systems),1.9,1.9,0.0
+theory minus systems gap 2010-19 (CIDR counted as systems),2.7,2.7,0.0
+theory minus systems gap 2020-25 (CIDR counted as systems),5.4,5.4,0.0
+venue mean TODS,9.9,9.9,0.0
+venue mean PODS,9.6,9.6,0.0
+venue mean SIGMOD,7.8,7.8,0.0
+venue mean VLDB,7.4,7.5,0.09999999999999964
+venue mean CIDR,7.3,7.4,0.10000000000000053
+"R2 venue, mean age, since 2015 (%)",9.8,9.9,0.09999999999999964
+"R2 year, mean age, all years (%)",11.4,11.2,-0.20000000000000107
+M5 R2,0.2,0.2,0.0
+M5 ML word in title,-1.83,-1.84,-0.010000000000000009
+M5 doubling of list length,0.42,0.41,-0.010000000000000009
+M5 slope 1990-2014 per decade,1.37,1.38,0.009999999999999787
+M5 slope 2015-19,2.34,2.31,-0.029999999999999805
+M5 slope 2020-25,-0.35,-0.31,0.03999999999999998
+old pairs: In database (%),36.5,36.4,-0.10000000000000142
+old pairs: Neighbouring fields (%),12.1,12.1,0.0
+"old pairs: Theory CS, statistics, maths (%)",15.7,15.8,0.10000000000000142
+old pairs: Other outside (%),18.6,18.5,-0.10000000000000142
+old pairs: Placed by topic only (%),14.1,14.1,0.0
+ACL benchmark papers,61228.0,61228.0,0.0
+ACL benchmark reference rows,1409444.0,1409444.0,0.0
+ACL mean age 1990 (paper-level mean),5.43,5.43,0.0
+ACL mean age 2021 (paper-level mean),6.14,6.14,0.0
+"ACL old share 2021 (pooled, %)",17.3,17.3,0.0

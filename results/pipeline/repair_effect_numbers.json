@@ -1,0 +1,13 @@
+{
+ "repaired_papers": 4321,
+ "repaired_by_grobid": 1763,
+ "repaired_by_crossref": 2558,
+ "repaired_share_of_dataset_pct": 19.8,
+ "final_rows_of_repaired": 187951,
+ "openalex_dated_rows_of_repaired": 118989,
+ "papers_with_ge5_openalex_dated": 4134,
+ "maoc_openalex_list": 9.04,
+ "maoc_final_list": 8.25,
+ "counterfactual_2025_gap_years": 0.61,
+ "counterfactual_2023_gap_years": 0.49
+}

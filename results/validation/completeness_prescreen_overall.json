@@ -1,0 +1,6 @@
+{
+ "papers": 262,
+ "recall_pooled": 0.8923474663908997,
+ "spurious_share": 0.023729572419968658,
+ "year_wrong_share": 0.07573198198198199
+}

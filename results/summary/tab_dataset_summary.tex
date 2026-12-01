@@ -1,0 +1,66 @@
+\begin{table*}[t]
+\centering\small
+\caption{The final dataset. Panel A: papers and references by period; B: by venue; C: source of the reference list; D: metadata completeness of the reference rows before and after recovery (\% of rows; year is 100\% by construction, see note). All numbers are computed from the released tables.}
+\label{tab:dataset}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\multicolumn{6}{@{}l}{\textbf{A. Papers and references by period}}\\
+ & 1990--99 & 2000--09 & 2010--19 & 2020--25 & All \\
+\midrule
+Main-track papers listed by DBLP & 3\,009 & 5\,463 & 7\,800 & 7\,560 & 23\,832 \\
+Papers in the dataset ($\ge$5 dated references) & 2\,573 & 4\,692 & 7\,253 & 7\,263 & 21\,781 \\
+Coverage of DBLP papers (\%) & 85.5 & 85.9 & 93.0 & 96.1 & 91.4 \\
+Coverage of papers with $\ge$5 pages (\%) & 98.0 & 98.3 & 99.6 & 99.4 & 99.1 \\
+Reference rows (cited year known, age 0--100) & 49\,312 & 107\,454 & 201\,307 & 327\,999 & 686\,072 \\
+References per paper, median & 17 & 21 & 26 & 44 & 27 \\
+Mean age of citation, mean of papers (years) & 5.87 & 6.57 & 8.50 & 9.02 & 7.95 \\
+References $\ge$10 years old (\%) & 19.2 & 22.1 & 31.3 & 30.7 & 28.7 \\
+\bottomrule
+\end{tabular}
+\par\medskip
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+\multicolumn{9}{@{}l}{\textbf{B. By venue}}\\
+Venue & Years & DBLP & In data & Cov.\ \% & Refs & Refs/paper & mAoC & Old \% \\
+\midrule
+SIGMOD & 1990--2025 & 4\,806 & 4\,207 & 87.5 & 140\,811 & 29 & 7.81 & 29.1 \\
+VLDB & 1990--2025 & 6\,382 & 5\,952 & 93.3 & 194\,948 & 28 & 7.42 & 26.7 \\
+ICDE & 1990--2025 & 6\,240 & 5\,603 & 89.8 & 155\,993 & 24 & 7.62 & 25.9 \\
+EDBT & 1990--2025 & 1\,946 & 1\,859 & 95.5 & 45\,647 & 22 & 7.91 & 28.0 \\
+CIDR & 2003--2025 & 661 & 511 & 77.3 & 13\,341 & 23 & 7.33 & 24.2 \\
+PODS & 1990--2025 & 1\,154 & 1\,120 & 97.1 & 32\,624 & 26 & 9.55 & 37.0 \\
+ICDT & 1990--2025 & 683 & 659 & 96.5 & 17\,662 & 24 & 9.84 & 36.7 \\
+TODS & 1990--2025 & 743 & 714 & 96.1 & 29\,620 & 38 & 9.87 & 36.7 \\
+VLDB Journal & 1992--2025 & 1\,217 & 1\,156 & 95.0 & 55\,426 & 42 & 9.22 & 32.6 \\
+\bottomrule
+\end{tabular}
+\par\medskip
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\multicolumn{6}{@{}l}{\textbf{C. Source of the reference list (number of papers)}}\\
+ & 1990--99 & 2000--09 & 2010--19 & 2020--25 & All \\
+\midrule
+OpenAlex & 1\,708 & 3\,724 & 6\,121 & 3\,100 & 14\,653 \\
+GROBID (open-access PDFs) & 594 & 566 & 657 & 2\,386 & 4\,203 \\
+Crossref & 219 & 282 & 410 & 1\,651 & 2\,562 \\
+Agent-collected & 48 & 95 & 33 & 30 & 206 \\
+Semantic Scholar & 4 & 25 & 32 & 96 & 157 \\
+\bottomrule
+\end{tabular}
+\par\medskip
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+\multicolumn{7}{@{}l}{\textbf{D. Metadata completeness (\% of reference rows)}}\\
+Rows & Rows (N) & Title & DOI & Venue as given & + recovery & + LLM id. \\
+\midrule
+All references & 686\,072 & 84.2 & 12.6 & 71.0 & 93.3 & 95.1 \\
+Old references (age $\ge$ 10) & 196\,869 & 85.4 & 13.5 & 68.4 & 92.6 & 98.9 \\
+source: OpenAlex & 424\,774 & 93.7 & 6.0 & 85.3 & 98.2 & 98.8 \\
+source: GROBID (open-access PDFs) & 148\,332 & 97.2 & 0.1 & 72.3 & 91.3 & 94.1 \\
+source: Crossref & 105\,079 & 26.7 & 57.6 & 12.2 & 77.8 & 82.6 \\
+source: Agent-collected & 2\,819 & 97.6 & 0.0 & 0.0 & 52.1 & 59.3 \\
+source: Semantic Scholar & 5\,068 & 99.1 & 0.0 & 91.8 & 92.4 & 95.6 \\
+\bottomrule
+\end{tabular}
+\end{table*}

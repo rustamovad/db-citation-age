@@ -1,0 +1,6 @@
+stage_added,papers_with_list_cum,new_papers,cum_share_of_main_dblp_pct
+oa,19974,19974,83.8
+s2t,20275,301,85.1
+grobid,22745,2470,95.4
+crossref,22795,50,95.6
+agent3,22889,94,96.0

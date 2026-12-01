@@ -1,0 +1,80 @@
+{
+ "rerun_papers": 24902,
+ "stored_papers": 24902,
+ "rerun_same_paper_set": true,
+ "rerun_source_agreement": 1.0,
+ "rerun_refs": 752719,
+ "stored_refs": 752719,
+ "rerun_clean_report": {
+  "dblp_rows": 27500,
+  "dup_title_groups_across_venues": 28,
+  "duplicates_removed": 58,
+  "refs_raw": 817899,
+  "refs_same_title_dup_removed": 11323,
+  "refs_unique": 806576,
+  "refs_no_year_pct": 4.36,
+  "refs_negative_age_pct": 1.5,
+  "refs_age_over_100": 3671,
+  "papers_lt_min_refs_dropped": 1257,
+  "src_year_disagrees_pct": 5.76,
+  "papers_final": 24902,
+  "cells_total": 282,
+  "cells_suppressed_le30": 91
+ },
+ "dblp_records": 27500,
+ "dblp_by_track": {
+  "main": 23832,
+  "workshop": 3369,
+  "companion": 299
+ },
+ "dblp_main": 23832,
+ "dblp_main_1990_2025": 23832,
+ "dblp_main_with_doi": 21486,
+ "final_papers": 21781,
+ "final_refs": 686072,
+ "main_papers_with_any_list_by_source": {
+  "oa": 19974,
+  "s2t": 301,
+  "grobid": 5410,
+  "crossref": 13949,
+  "agent3": 212
+ },
+ "main_papers_with_any_list": 22889,
+ "clean_waterfall": {
+  "DBLP records (nine venues, 1990-2025 and all tracks)": 27500,
+  "  duplicate records removed (DOI, title+year)": -58,
+  "reference rows of chosen sources (raw)": 817899,
+  "  exact duplicates inside a paper (rule 6)": null,
+  "  same title + year twice in one paper (rule 10)": -11323,
+  "reference rows after de-duplication": 806576,
+  "  without cited year (%)": 4.36,
+  "  negative age (%)": 1.5,
+  "  age > 100 years": -3671,
+  "papers with fewer than 5 dated references dropped": -1257,
+  "papers kept, all tracks": 24902
+ },
+ "refs_raw_chosen": 818764,
+ "refs_without_id": 0,
+ "refs_exact_dup": 0,
+ "main_rows_after_cleaning_in_kept_papers": 686072,
+ "main_rows_final_after_papers_filter": 686072,
+ "venue_known_as_given_all_pct": 71.0,
+ "venue_known_after_recovery_all_pct": 93.3,
+ "venue_known_as_given_old_pct": 68.4,
+ "venue_known_after_recovery_old_pct": 92.6,
+ "title_present_pct": 88.7,
+ "doi_present_pct": 12.6,
+ "year_rows_without_year": 30764,
+ "year_rows_recoverable": 3173,
+ "year_recovery_by_method": {
+  "string_rule": 2393,
+  "doi_openalex_crossref": 780
+ },
+ "year_recovery_reason_unrecovered": {
+  "openalex id no longer resolves": 13028,
+  "raw string": 12726,
+  "doi": 1799,
+  "other": 38
+ },
+ "year_recovered_rows_present_in_final_table": 0
+}

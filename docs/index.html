@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Looking Back Without Rolling Back: A Longitudinal Study of Citation Age in Database Research — dataset and code</title>
+<style>
+:root{color-scheme:light dark;--fg:#1d2433;--bg:#fff;--mut:#5b6577;--acc:#0b6e69;--card:#f3f6f8;--line:#d9e0e6}
+@media (prefers-color-scheme:dark){:root{--fg:#e6eaf0;--bg:#12161d;--mut:#9aa6b8;--acc:#5fd0c8;--card:#1b212b;--line:#2c3542}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:2.5rem 1.2rem 4rem}
+h1{font-size:1.9rem;line-height:1.25;margin:.2rem 0 .6rem} h2{margin-top:2.2rem;font-size:1.25rem}
+a{color:var(--acc)} .mut{color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.8rem;margin:1.2rem 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.8rem 1rem}
+.card b{display:block;font-size:1.5rem}
+pre{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.8rem 1rem;overflow:auto}
+img{max-width:100%;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%} td,th{border-bottom:1px solid var(--line);padding:.4rem .5rem;text-align:left}
+</style></head><body><main>
+<p class="mut">PVLDB submission · dataset, code and documentation</p>
+<h1>Looking Back Without Rolling Back: A Longitudinal Study of Citation Age in Database Research</h1>
+<p>We rebuilt the reference lists of the main-track papers of nine database venues and measured how old the cited work is. This page links the data, the code and the documentation needed to reproduce every number in the paper and to reuse the dataset for other studies of database research.</p>
+<div class="grid">
+<div class="card"><b>21,418</b>papers (public tier)</div>
+<div class="card"><b>678,185</b>references with a cited year</div>
+<div class="card"><b>64,167</b>distinct old cited works (full tier)</div>
+<div class="card"><b>1990–2025</b>nine venues</div>
+</div>
+<h2>Get it</h2>
+<ul>
+<li><a href="https://github.com/ORG/REPO">GitHub repository</a> (data, code, documentation) — <a href="https://doi.org/DOI">archived copy with DOI</a></li>
+<li><a href="https://github.com/ORG/REPO/blob/main/data/DATA_DICTIONARY.md">Data dictionary</a> · <a href="https://github.com/ORG/REPO/blob/main/LICENSES_AND_PROVENANCE.md">Licences and provenance</a></li>
+</ul>
+<pre>git clone https://github.com/ORG/REPO && cd REPO
+pip install -r requirements.txt
+make reproduce      # 37 headline numbers of the paper, from the released tables, under a minute</pre>
+<h2>How the data were built</h2>
+<p>DBLP frame → reference lists from OpenAlex, GROBID (open-access PDFs), Crossref and, for a few papers, other sources → merge and repair of short lists → cleaning → recovery of cited venues → entity resolution of old cited works → grouping by field. Each stage, its counts and where language models are used are in <a href="https://github.com/ORG/REPO/blob/main/docs/01_DATA_PIPELINE.md">the pipeline document</a>.</p>
+<img src="reference_pipeline.png" alt="Data construction pipeline with counts per stage">
+<h2>Quality</h2>
+<table><tr><th>Question</th><th>Answer</th></tr>
+<tr><td>Coverage of DBLP main-track papers</td><td>91.4% of all, 99.1% of papers with ≥5 pages (full tier; 89.9% in the public tier)</td></tr>
+<tr><td>Completeness against PDFs</td><td>about 88% of printed references recovered; lower for theory venues</td></tr>
+<tr><td>Correctness of cited years</td><td>88.5% equal the printed year</td></tr>
+<tr><td>Are missing references biased old or young?</td><td>no stable direction (<a href="https://github.com/ORG/REPO/blob/main/docs/02_DATA_QUALITY_VALIDATION.md">details</a>)</td></tr></table>
+<h2>What is not published</h2>
+<p>PDFs, full texts, abstracts, cited titles and authors, raw reference strings. 363 papers (1.7%) whose list came from sources with unclear redistribution terms are left out of the public tables; no headline number moves by more than 0.1.</p>
+<h2>Cite</h2>
+<p>See <code>CITATION.cff</code> in the repository. Please also credit dblp, OpenAlex and Crossref.</p>
+<p class="mut">Code: MIT · Data and documentation: CC BY 4.0</p>
+</main></body></html>
